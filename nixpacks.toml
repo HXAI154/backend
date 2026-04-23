@@ -1,0 +1,27 @@
+# nixpacks.toml
+
+[build]
+builder = "nixpacks"
+
+[phases.setup]
+# Use Node 18 (or switch to nodejs_20 if you want)
+nixPkgs = ["nodejs_18"]
+
+[phases.setup.env]
+# Force Nixpacks to use sh instead of bash
+SHELL = "/bin/sh"
+# Ensure node_modules/.bin is accessible (nodemon, etc)
+PATH = "/app/node_modules/.bin:$PATH"
+
+[phases.install]
+# Install dependencies (includes cache for faster redeploys)
+cmds = ["npm ci"]
+cacheDirectories = ["/root/.npm"]
+
+# Only add this section if you have a build script (you currently don't)
+# [phases.build]
+# cmds = ["npm run build"]
+
+[start]
+# Nixpacks already detected "npm run start" — keep it
+cmd = "npm run start"
